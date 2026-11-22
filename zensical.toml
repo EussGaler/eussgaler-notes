@@ -69,7 +69,13 @@ nav = [
     "research/index.md",
     { "NMPC" = [
       "research/nmpc/index.md",
-      { "01 · 无人机NMPC：从运动模型到在线控制" = "research/nmpc/01-nmpc-math-and-engineering.md" },
+      { "01 · 预测控制的任务与信息流" = "research/nmpc/01-task-and-flow.md" },
+      { "02 · 坐标、角速度与旋翼受力" = "research/nmpc/02-frames-and-forces.md" },
+      { "03 · 姿态参数与四元数运动学" = "research/nmpc/03-attitude-and-quaternions.md" },
+      { "04 · 无人机动力学与预测离散化" = "research/nmpc/04-dynamics-and-discretization.md" },
+      { "05 · 参考轨迹与有限时域优化" = "research/nmpc/05-reference-and-ocp.md" },
+      { "06 · 在线优化与滚动反馈" = "research/nmpc/06-online-optimization.md" },
+      { "07 · 控制闭环与方法对照" = "research/nmpc/07-control-loop-and-comparison.md" },
     ] },
   ] },
   { "拾遗" = [
