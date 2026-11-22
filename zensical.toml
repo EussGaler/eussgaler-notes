@@ -10,7 +10,7 @@ extra_css = ["stylesheets/notes.css", "stylesheets/home.css"]
 extra_javascript = ["javascripts/mathjax.js", "vendor/mathjax/tex-mml-chtml.js", "javascripts/figures.js", "javascripts/home.js"]
 nav = [
   { "首页" = "index.md" },
-  { "课程笔记" = [
+  { "档案" = [
     "courses/index.md",
     { "信号分析与处理" = [
       "courses/signal-analysis/index.md",
@@ -64,6 +64,16 @@ nav = [
       { "06 · 能控性与能观性" = "courses/automatic-control-b/06-能控性与能观性.md" },
       { "07 · 状态空间综合" = "courses/automatic-control-b/07-状态空间综合.md" },
     ] },
+  ] },
+  { "观测" = [
+    "research/index.md",
+    { "NMPC" = [
+      "research/nmpc/index.md",
+      { "01 · 无人机NMPC：从运动模型到在线控制" = "research/nmpc/01-nmpc-math-and-engineering.md" },
+    ] },
+  ] },
+  { "拾遗" = [
+    "fragments/index.md",
   ] },
 ]
 

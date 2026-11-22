@@ -25,6 +25,7 @@
 .course-card p:last-child { margin-bottom: 0; }
 .md-header__source { display: none; }
 .md-search { margin-left: auto; }
+.md-nav--secondary .md-nav__link--active { color: var(--md-default-fg-color); font-weight: 600; }
 @media screen and (min-width: 76.25em) {
   .md-grid { max-width: var(--notes-grid-max-width); }
   .md-sidebar--primary { width: var(--notes-left-sidebar-width); }

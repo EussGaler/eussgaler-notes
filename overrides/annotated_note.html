@@ -1,0 +1,27 @@
+{% extends "main.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ 'vendor/katex/katex.min.css' | url }}">
+  <link rel="stylesheet" href="{{ 'stylesheets/annotated-note.css' | url }}">
+{% endblock %}
+
+{% block content %}
+  <div
+    class="annotated-note-root"
+    data-document-id="{{ page.meta.note_doc_id | d(page.url) }}"
+    data-reader-mode="share"
+    data-base-url="{{ base_url }}"
+  >
+    {% include page.meta.note_html %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ 'assets/javascripts/bundle.6970bfe9.min.js' | url }}"></script>
+  <script defer src="{{ 'vendor/annotations/marked.umd.js' | url }}"></script>
+  <script defer src="{{ 'vendor/annotations/purify.min.js' | url }}"></script>
+  <script defer src="{{ 'vendor/katex/katex.js' | url }}"></script>
+  <script defer src="{{ 'vendor/annotations/note-markdown.js' | url }}"></script>
+  <script defer src="{{ 'javascripts/annotated-note.js' | url }}"></script>
+{% endblock %}
