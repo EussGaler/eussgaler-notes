@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% set _url = (page.url or '') | trim('/') %}
+{% set _slash_count = (_url | length) - (_url | replace('/', '') | length) %}
+{% set _in_courses = (_url[:8] == 'courses/') %}
+{% set _in_research = (_url[:9] == 'research/') %}
+{% set _is_course_chapter = (_in_courses and _slash_count >= 2) %}
+{% set _is_bundle_index = ((_in_courses or _in_research) and _slash_count == 1) %}
+{% set _bundle_kind = 'courses' if _in_courses else 'research' %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if _is_course_chapter or _is_bundle_index %}
+    <link rel="stylesheet" href="{{ 'vendor/katex/katex.min.css' | url }}">
+    <link rel="stylesheet" href="{{ 'stylesheets/annotated-note.css' | url }}">
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if _is_course_chapter %}
+    <div
+      class="annotated-note-root"
+      data-document-id="{{ _url }}"
+      data-reader-mode="share"
+      data-base-url="{{ base_url }}"
+      data-math-engine="mathjax"
+    >
+      <div id="lesson-content" class="study-content">
+        {{ super() }}
+      </div>
+    </div>
+  {% elif _is_bundle_index %}
+    <div
+      class="annotated-bundle-root"
+      data-bundle-id="{{ _url }}"
+      data-bundle-kind="{{ _bundle_kind }}"
+      data-base-url="{{ base_url }}"
+    >
+      {{ super() }}
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {% if _is_course_chapter %}
+    <script defer src="{{ 'vendor/annotations/marked.umd.js' | url }}"></script>
+    <script defer src="{{ 'vendor/annotations/purify.min.js' | url }}"></script>
+    <script defer src="{{ 'vendor/katex/katex.js' | url }}"></script>
+    <script defer src="{{ 'vendor/annotations/note-markdown.js' | url }}"></script>
+    <script defer src="{{ 'javascripts/annotated-note.js' | url }}"></script>
+  {% elif _is_bundle_index %}
+    <script defer src="{{ 'vendor/katex/katex.js' | url }}"></script>
+    <script defer src="{{ 'javascripts/annotated-note.js' | url }}"></script>
+  {% endif %}
+{% endblock %}

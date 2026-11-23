@@ -40,8 +40,55 @@
   display: none;
 }
 
-.study-content strong {
+.annotated-note-root:not([data-math-engine="mathjax"]) .study-content strong {
   color: var(--an-ink-red);
+}
+
+/* Bundle export bar on topic / course title pages */
+.bundle-export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0.9rem 0 1.4rem;
+  padding: 10px 14px;
+  border: 1px solid var(--an-border);
+  border-radius: 7px;
+  background: var(--an-derivation-bg);
+}
+
+.bundle-export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--an-accent);
+  border-radius: 5px;
+  background: var(--an-accent);
+  color: #ffffff;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.bundle-export-btn:hover {
+  background: var(--an-accent-hover);
+  border-color: var(--an-accent-hover);
+}
+
+.bundle-export-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+[data-md-color-scheme="slate"] .bundle-export-btn {
+  color: #162420;
+}
+
+.bundle-export-hint {
+  font-size: 12.5px;
+  color: var(--an-muted);
 }
 
 .study-content .key-equation {
