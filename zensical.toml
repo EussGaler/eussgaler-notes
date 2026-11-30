@@ -64,6 +64,15 @@ nav = [
       { "06 · 能控性与能观性" = "courses/automatic-control-b/06-能控性与能观性.md" },
       { "07 · 状态空间综合" = "courses/automatic-control-b/07-状态空间综合.md" },
     ] },
+    { "凸优化与最优控制" = [
+      "courses/convex-optimal-control/index.md",
+      { "01 · 绪论" = "courses/convex-optimal-control/01-introduction.md" },
+      { "02 · 凸集" = "courses/convex-optimal-control/02-convex-sets.md" },
+      { "03 · 凸函数" = "courses/convex-optimal-control/03-convex-functions.md" },
+      { "04 · 凸优化问题" = "courses/convex-optimal-control/04-convex-problems.md" },
+      { "05 · 对偶理论" = "courses/convex-optimal-control/05-duality.md" },
+      { "06 · 第六讲及之后" = "courses/convex-optimal-control/06-optimization-and-control.md" },
+    ] },
   ] },
   { "观测" = [
     "research/index.md",

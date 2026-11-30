@@ -1,0 +1,5 @@
+<svg width="680" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" height="510" viewBox="0 0 180 135">
+          <path d="M20 37 Q56 1 76 54 Q88 85 113 42 Q142 3 162 47 Q186 117 124 117 Q93 104 83 109 Q38 128 20 93 Q7 63 20 37Z" fill="#d16c6c" fill-opacity=".15" stroke="#c35e5e" stroke-width="2"/>
+          <path d="M46 67L143 67" stroke="#cb7d3c" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <circle cx="46" cy="67" r="4" fill="#cb7d3c"/><circle cx="143" cy="67" r="4" fill="#cb7d3c"/>
+        </svg>

@@ -37,3 +37,7 @@
 大三下/2026春
 
 [查看笔记](automatic-control-b/index.md)
+
+## 凸优化与最优控制
+
+[查看讲解](convex-optimal-control/index.md)

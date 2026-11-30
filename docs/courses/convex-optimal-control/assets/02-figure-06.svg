@@ -1,0 +1,21 @@
+<svg width="680" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" height="430" viewBox="0 0 340 215">
+    <defs>
+      <clipPath id="paretoClip"><rect x="40" y="14" width="262" height="168"/></clipPath>
+    </defs>
+    <g clip-path="url(#paretoClip)">
+      <path d="M40 14H302V182H40L40 142Z" fill="#168f8a" fill-opacity=".14"/>
+      <path d="M40 142L170 182H302" fill="none" stroke="none"/>
+      <path d="M40 78L144 182" fill="none" stroke="#d57936" stroke-width="3.2"/>
+      <circle cx="40" cy="78" r="4.5" fill="#d57936"/>
+      <circle cx="144" cy="182" r="4.5" fill="#d57936"/>
+      <circle cx="92" cy="130" r="4.8" fill="#d57936"/>
+    </g>
+    <path d="M40 10V183H318M40 183" fill="none" stroke="#252c35" stroke-width="1.4"/>
+    <path d="M40 78L144 182" stroke="#d57936" stroke-width="3.2"/>
+    <g fill="#252c35" font-size="12">
+      <text x="323" y="188">x</text><text x="30" y="12">y</text>
+      <text x="46" y="71">(0,1)</text><text x="146" y="197">(1,0)</text>
+      <text x="109" y="124" fill="#d57936">极小元素</text>
+      <text x="185" y="72" fill="#168f8a">可行域 S</text>
+    </g>
+  </svg>

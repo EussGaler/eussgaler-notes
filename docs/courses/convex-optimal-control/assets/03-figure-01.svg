@@ -1,0 +1,18 @@
+<svg width="680" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" height="420" viewBox="0 0 340 210">
+    <path d="M32 12V176H325" stroke="#252c35" stroke-width="1.2" fill="none" opacity=".7"/>
+    <path d="M48 24Q175 276 302 24" stroke="#168b81" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M88 79L262 79" stroke="#dc854b" stroke-width="2.5"/>
+    <path d="M175 79V150" stroke="#252c35" stroke-dasharray="4 4" stroke-opacity=".45"/>
+    <circle cx="88" cy="79" r="4" fill="#dc854b"/>
+    <circle cx="262" cy="79" r="4" fill="#dc854b"/>
+    <circle cx="175" cy="79" r="5" fill="#dc854b"/>
+    <circle cx="175" cy="150" r="5" fill="#168b81"/>
+    <path d="M88 79V176M262 79V176M175 150V176" stroke="#252c35" stroke-dasharray="3 4" opacity=".35"/>
+    <g fill="#252c35" font-size="11">
+      <text x="84" y="190">x</text>
+      <text x="258" y="190">y</text>
+      <text x="139" y="205">θx+(1−θ)y</text>
+      <text x="185" y="70" fill="#dc854b">弦上的高度</text>
+      <text x="185" y="144" fill="#168b81">函数实际值</text>
+    </g>
+  </svg>

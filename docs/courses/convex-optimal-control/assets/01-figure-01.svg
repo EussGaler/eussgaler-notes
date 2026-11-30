@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" height="390" viewBox="0 0 340 195">
+      <path d="M30 15 V165 H320" fill="none" stroke="#252c35" stroke-width="1.2"/>
+      <path d="M62 35 Q174 252 286 35" fill="none" stroke="#168a82" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M81 67 L265 67" stroke="#e47c43" stroke-width="2.5"/>
+      <path d="M173 67 L173 143" stroke="#252c35" stroke-dasharray="4 4" opacity=".4"/>
+      <circle cx="81" cy="67" r="4.5" fill="#e47c43"/>
+      <circle cx="265" cy="67" r="4.5" fill="#e47c43"/>
+      <circle cx="173" cy="67" r="4.8" fill="#e47c43"/>
+      <circle cx="173" cy="143" r="5" fill="#168a82"/>
+      <path d="M173 143 V166 M81 67 V166 M265 67 V166" stroke="#252c35" stroke-dasharray="3 4" opacity=".25"/>
+      <g fill="#252c35" font-size="11">
+        <text x="73" y="180">x</text>
+        <text x="259" y="180">y</text>
+        <text x="148" y="192">θx+(1−θ)y</text>
+        <text x="183" y="58" fill="#e47c43">加权函数值</text>
+        <text x="183" y="139" fill="#168a82">函数实际值</text>
+      </g>
+    </svg>
