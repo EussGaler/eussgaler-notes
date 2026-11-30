@@ -49,6 +49,20 @@
     "我们的幸福不在于认识，而在于创造。"
   ];
 
+  // 格言出处映射：键为 phrases 中的完整原文，未填写的条目在弹窗中显示“出处待补充”
+  const phraseSources = {
+    "我们的头脑比天空更辽阔。": "艾米莉·狄金森（《美好的每一天 ～不连续的存在～》引用）",
+    "在大海中生存的鱼，不知晓陆上的世界。如若它们拥有智慧，也终将因此灭亡。拥有智慧之人才是最为愚蠢者。": "《命运石之门》",
+    "复仇是一场愚蠢的游戏。": "《荒野大镖客：救赎 2》",
+    "“把这些都统统忘掉，去过和别人一样的生活，但也不要被埋没了，坚强地活下去吧。”": "《CHAOS;CHILD》",
+    "“‘自己和其他人不一样’虽然经常会有人这么说，但几乎都是错觉。大家是连这件事都察觉不到的情弱。”": "《CHAOS;CHILD》",
+    "踏上舞台吧。": "《少女☆歌剧 Revue Starlight》",
+    "信而不见的人是有福的。": "《圣经·约翰福音》",
+    "旷野和干旱之地必然欢喜，沙漠也必快乐，又像玫瑰盛开。": "《圣经·以赛亚书》",
+    "每一个概念都产生于对不相等之物的等同。": "弗里德里希·尼采《论道德以外的真理与谎言》",
+    "没有定形的大海……惊涛骇浪向前推涌，波涛前后相随，轮番掀起同一处海水，却几乎没有使其推移。只有波涛的形状在运行，海水由一道波浪涌起，随即脱离，从不逐浪而去。每个浪头只在瞬间掀动同一处海水，随即穿越而过，抛下那处海水，继续前进。我的灵魂啊！千万不要依恋任何一种思想！将你的每个思想抛给海风吹走吧，绝不要带进天国。": "罗曼·罗兰《约翰·克利斯朵夫》"
+  };
+
   function initHome() {
     const shell = document.querySelector(".home-shell");
     if (!shell) return;
@@ -74,6 +88,8 @@
     let deadline = 0;
     let hovered = false;
     let paused = false;
+    let modalOpen = false;
+    let showAllQuotes = false;
     let phraseTimer = 0;
     let drops = [];
     let viewportWidth = window.innerWidth;
@@ -222,6 +238,7 @@
       rotatingText.classList.remove("is-changing");
       remaining = 2500 + Array.from(phrases[phraseIndex]).length * 70;
       savePhraseProgress();
+      if (modalOpen) renderQuoteModal();
       schedulePhrase();
     }
 
@@ -233,7 +250,7 @@
 
     function schedulePhrase() {
       stopPhraseTimer();
-      if (document.hidden || paused || hovered || phraseTransition || !rotatingText || phrases.length < 2) return;
+      if (document.hidden || paused || hovered || modalOpen || phraseTransition || !rotatingText || phrases.length < 2) return;
       deadline = performance.now() + remaining;
       phraseTimer = window.setTimeout(() => { phraseTimer = 0; rotatePhrase(); }, remaining);
     }
@@ -248,18 +265,157 @@
         phraseIndex = phraseQueue.shift();
         displayPhrase();
       };
-      if (initial || reduceMotion.matches) display();
+      if (initial || reduceMotion.matches || modalOpen) display();
       else {
         rotatingText.classList.add("is-changing");
         phraseTransition = window.setTimeout(display, 220);
       }
     }
 
-    function togglePhrasePause() {
-      paused = !paused;
-      rotatingText.setAttribute("aria-pressed", String(paused));
+    // Quote modal
+    const quoteModal = document.querySelector("#home-quote-modal");
+    const modalEyebrow = quoteModal?.querySelector(".home-quote-modal__eyebrow");
+    const modalText = quoteModal?.querySelector(".home-quote-modal__text");
+    const modalSource = quoteModal?.querySelector(".home-quote-modal__source");
+    const modalToggleAll = quoteModal?.querySelector("[data-quote-toggle-all]");
+    const modalNextBtn = quoteModal?.querySelector("[data-quote-next]");
+    const modalAllWrap = quoteModal?.querySelector(".home-quote-modal__all");
+    const modalList = quoteModal?.querySelector(".home-quote-modal__list");
+    const modalCloseTargets = quoteModal?.querySelectorAll?.("[data-quote-close]") || [];
+
+    function sourceFor(quote) {
+      const src = phraseSources[quote];
+      return typeof src === "string" ? src.trim() : "";
+    }
+
+    function normalizeSortKey(value) {
+      return value.replace(/^[\s《〈「『“‘"'(（【\[]+/, "").trim();
+    }
+
+    function getSortedPhraseEntries() {
+      const collator = typeof Intl !== "undefined" && Intl.Collator
+        ? new Intl.Collator("zh-Hans-CN", { sensitivity: "base", numeric: true })
+        : null;
+      const compareText = (a, b) => (collator ? collator.compare(a, b) : a.localeCompare(b));
+      return phrases
+        .map((quote, idx) => ({ quote, idx, src: sourceFor(quote) }))
+        .sort((a, b) => {
+          const hasA = Boolean(a.src);
+          const hasB = Boolean(b.src);
+          if (hasA !== hasB) return hasA ? -1 : 1;
+          if (hasA && hasB) {
+            const bySrc = compareText(normalizeSortKey(a.src), normalizeSortKey(b.src));
+            if (bySrc !== 0) return bySrc;
+          }
+          return compareText(normalizeSortKey(a.quote), normalizeSortKey(b.quote));
+        });
+    }
+
+    function renderQuoteList() {
+      if (!modalList || !document.createElement) return;
+      modalList.replaceChildren?.();
+      const sorted = getSortedPhraseEntries();
+      sorted.forEach(({ quote, idx, src }, order) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "home-quote-item" + (idx === phraseIndex ? " is-current" : "");
+        item.setAttribute("role", "listitem");
+
+        const meta = document.createElement("div");
+        meta.className = "home-quote-item__meta";
+        const num = document.createElement("span");
+        num.textContent = "#" + String(order + 1).padStart(2, "0");
+        meta.append(num);
+        if (idx === phraseIndex) {
+          const badge = document.createElement("span");
+          badge.className = "home-quote-item__badge";
+          badge.textContent = "当前";
+          meta.append(badge);
+        }
+
+        const body = document.createElement("div");
+        body.className = "home-quote-item__text";
+        body.textContent = quote;
+
+        item.append(meta, body);
+
+        if (src) {
+          const srcEl = document.createElement("div");
+          srcEl.className = "home-quote-item__source";
+          srcEl.textContent = "—— " + src;
+          item.append(srcEl);
+        }
+
+        item.addEventListener("click", () => {
+          phraseIndex = idx;
+          phraseQueue = phraseQueue.filter((i) => i !== idx);
+          displayPhrase();
+          quoteModal.querySelector(".home-quote-modal__body")?.scrollTo?.({ top: 0, behavior: "smooth" });
+        });
+        modalList.append(item);
+      });
+    }
+
+    function renderQuoteModal() {
+      if (!quoteModal || phraseIndex < 0 || phraseIndex >= phrases.length) return;
+      const current = phrases[phraseIndex];
+      const src = sourceFor(current);
+      if (modalEyebrow) modalEyebrow.textContent = `随记 · 第 ${phraseIndex + 1} / ${phrases.length} 则`;
+      if (modalText) modalText.textContent = current;
+      if (modalSource) {
+        if (src) {
+          modalSource.textContent = "—— " + src;
+          modalSource.classList.remove("is-unknown");
+        } else {
+          modalSource.textContent = "—— 出处待补充";
+          modalSource.classList.add("is-unknown");
+        }
+      }
+      if (modalToggleAll) {
+        modalToggleAll.textContent = showAllQuotes ? "收起全部随记" : `查看全部随记（${phrases.length}）`;
+        modalToggleAll.setAttribute("aria-expanded", String(showAllQuotes));
+      }
+      if (modalAllWrap) modalAllWrap.hidden = !showAllQuotes;
+      if (showAllQuotes) renderQuoteList();
+    }
+
+    function openQuoteModal() {
+      if (!quoteModal) {
+        paused = !paused;
+        rotatingText.setAttribute("aria-pressed", String(paused));
+        schedulePhrase();
+        return;
+      }
+      modalOpen = true;
+      showAllQuotes = false;
+      stopPhraseTimer();
+      renderQuoteModal();
+      quoteModal.hidden = false;
+      rotatingText.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      window.requestAnimationFrame(() => quoteModal.classList.add("is-open"));
+    }
+
+    function closeQuoteModal() {
+      if (!quoteModal || !modalOpen) return;
+      modalOpen = false;
+      showAllQuotes = false;
+      quoteModal.classList.remove("is-open");
+      quoteModal.hidden = true;
+      rotatingText.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
       schedulePhrase();
     }
+
+    modalToggleAll?.addEventListener("click", () => {
+      showAllQuotes = !showAllQuotes;
+      renderQuoteModal();
+    });
+    modalNextBtn?.addEventListener("click", () => rotatePhrase());
+    modalCloseTargets.forEach((node) => node.addEventListener("click", closeQuoteModal));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modalOpen) closeQuoteModal();
+    });
 
     rotatingText?.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "mouse") return;
@@ -267,11 +423,11 @@
       schedulePhrase();
     });
     rotatingText?.addEventListener("pointerleave", () => { hovered = false; schedulePhrase(); });
-    rotatingText?.addEventListener("click", togglePhrasePause);
+    rotatingText?.addEventListener("click", openQuoteModal);
     rotatingText?.addEventListener("keydown", (event) => {
       if (event.key === " " || event.key === "Enter") {
         event.preventDefault();
-        togglePhrasePause();
+        openQuoteModal();
       }
     });
     document.querySelector(".home-phrase-next")?.addEventListener("click", () => rotatePhrase());

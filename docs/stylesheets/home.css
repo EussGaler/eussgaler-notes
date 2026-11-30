@@ -344,7 +344,12 @@ html:not(.has-home-page) body[data-md-color-scheme="default"] .md-main__inner {
   letter-spacing: .04em;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-  transition: opacity 220ms ease;
+  cursor: pointer;
+  transition: opacity 220ms ease, color 160ms ease;
+}
+
+.home-rotating-text:hover {
+  color: #ffffff;
 }
 
 .home-rotating-text.is-changing {
@@ -568,5 +573,327 @@ html:not(.has-home-page) body[data-md-color-scheme="default"] .md-main__inner {
 
   .home-rain {
     display: none;
+  }
+}
+
+/* Quote detail & archive modal */
+.home-quote-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.2rem);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.home-quote-modal[hidden] {
+  display: none !important;
+}
+
+.home-quote-modal.is-open {
+  opacity: 1;
+}
+
+.home-quote-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 16, 16, .66);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.home-quote-modal__dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(44rem, 100%);
+  max-height: min(82vh, 46rem);
+  color: var(--home-text);
+  background:
+    linear-gradient(155deg, rgba(226, 236, 214, .11), rgba(226, 236, 214, .02) 42%),
+    rgba(20, 34, 33, .88);
+  border: 1px solid rgba(239, 244, 222, .26);
+  border-radius: 1.45rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    0 28px 80px rgba(3, 10, 11, .56);
+  -webkit-backdrop-filter: blur(28px) saturate(1.18);
+  backdrop-filter: blur(28px) saturate(1.18);
+  transform: translateY(10px) scale(.985);
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
+  overflow: hidden;
+}
+
+.home-quote-modal.is-open .home-quote-modal__dialog {
+  transform: translateY(0) scale(1);
+}
+
+.home-quote-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.45rem .9rem;
+  border-bottom: 1px solid rgba(239, 244, 222, .12);
+}
+
+.home-quote-modal__eyebrow {
+  font-size: .84rem;
+  letter-spacing: .12em;
+  color: rgba(232, 240, 222, .72);
+}
+
+.home-quote-modal__close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid rgba(239, 244, 222, .22);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .05);
+  color: var(--home-text);
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.home-quote-modal__close:hover,
+.home-quote-modal__close:focus-visible {
+  background: rgba(184, 210, 192, .22);
+  border-color: rgba(239, 244, 222, .5);
+  transform: rotate(90deg);
+}
+
+.home-quote-modal__close:focus-visible {
+  outline: 2px solid #c9e7eb;
+  outline-offset: 2px;
+}
+
+.home-quote-modal__close svg {
+  width: .95rem;
+  height: .95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.home-quote-modal__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 1.55rem clamp(1.35rem, 3.6vw, 2.3rem) 1.7rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(210, 224, 202, .28) transparent;
+}
+
+.home-quote-modal__body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.home-quote-modal__body::-webkit-scrollbar-thumb {
+  background: rgba(210, 224, 202, .28);
+  border-radius: 999px;
+}
+
+.home-quote-modal__featured {
+  position: relative;
+  padding: .35rem 0 .25rem;
+}
+
+.home-quote-modal__mark {
+  display: block;
+  margin: -.45rem 0 -.85rem -.15rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: rgba(184, 210, 192, .32);
+  user-select: none;
+}
+
+.home-quote-modal__text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: "STZhongsong", "华文中宋", "STKaiti", "华文楷体", "KaiTi", "楷体", "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: clamp(1.08rem, 2.1vw, 1.36rem);
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: .04em;
+  color: #f8f9f0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.home-quote-modal__source {
+  margin: 1.15rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px solid rgba(239, 244, 222, .12);
+  text-align: right;
+  font-size: .92rem;
+  letter-spacing: .04em;
+  color: rgba(214, 228, 210, .82);
+}
+
+.home-quote-modal__source.is-unknown {
+  color: rgba(214, 228, 210, .48);
+  font-style: italic;
+}
+
+.home-quote-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1.45rem;
+}
+
+.home-quote-modal__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .56rem 1.15rem;
+  border: 1px solid rgba(239, 244, 222, .26);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: var(--home-text);
+  font: inherit;
+  font-size: .88rem;
+  letter-spacing: .03em;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.home-quote-modal__btn:hover,
+.home-quote-modal__btn:focus-visible {
+  background: rgba(184, 210, 192, .2);
+  border-color: rgba(239, 244, 222, .52);
+  transform: translateY(-1px);
+}
+
+.home-quote-modal__btn:focus-visible {
+  outline: 2px solid #c9e7eb;
+  outline-offset: 2px;
+}
+
+.home-quote-modal__btn--primary {
+  background: rgba(168, 204, 184, .24);
+  border-color: rgba(206, 230, 214, .48);
+  color: #ffffff;
+}
+
+.home-quote-modal__btn--primary:hover,
+.home-quote-modal__btn--primary:focus-visible {
+  background: rgba(168, 204, 184, .36);
+}
+
+.home-quote-modal__all {
+  margin-top: 1.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(239, 244, 222, .14);
+}
+
+.home-quote-modal__all[hidden] {
+  display: none !important;
+}
+
+.home-quote-modal__list {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+
+.home-quote-item {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  width: 100%;
+  padding: .85rem 1rem;
+  text-align: left;
+  color: var(--home-text);
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(239, 244, 222, .12);
+  border-left: 3px solid transparent;
+  border-radius: .85rem;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.home-quote-item:hover,
+.home-quote-item:focus-visible {
+  background: rgba(184, 210, 192, .14);
+  border-color: rgba(239, 244, 222, .3);
+}
+
+.home-quote-item:focus-visible {
+  outline: 2px solid #c9e7eb;
+  outline-offset: 2px;
+}
+
+.home-quote-item.is-current {
+  background: rgba(168, 204, 184, .16);
+  border-color: rgba(206, 230, 214, .34);
+  border-left-color: #b8d2c0;
+}
+
+.home-quote-item__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  font-size: .76rem;
+  letter-spacing: .06em;
+  color: rgba(214, 228, 210, .62);
+}
+
+.home-quote-item__badge {
+  padding: .1rem .5rem;
+  border-radius: 999px;
+  background: rgba(184, 210, 192, .25);
+  color: #eef6ec;
+  font-size: .72rem;
+}
+
+.home-quote-item__text {
+  font-family: "STZhongsong", "华文中宋", "STKaiti", "华文楷体", "KaiTi", "楷体", "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: .95rem;
+  line-height: 1.8;
+  letter-spacing: .03em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.home-quote-item__source {
+  font-size: .8rem;
+  color: rgba(214, 228, 210, .72);
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .home-quote-modal {
+    padding: .75rem;
+  }
+  .home-quote-modal__dialog {
+    max-height: 88vh;
+    border-radius: 1.15rem;
+  }
+  .home-quote-modal__header {
+    padding: .9rem 1.1rem .8rem;
+  }
+  .home-quote-modal__body {
+    padding: 1.2rem 1.1rem 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-quote-modal,
+  .home-quote-modal__dialog,
+  .home-quote-modal__close,
+  .home-quote-modal__btn {
+    transition: none;
   }
 }

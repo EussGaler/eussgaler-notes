@@ -57,8 +57,34 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </button>
       </div>
-      <p class="home-rotating-text" aria-live="off" tabindex="0" role="button" aria-label="格言，点击暂停或继续播放" aria-pressed="false">我们的头脑比天空更辽阔。</p>
+      <p class="home-rotating-text" aria-live="off" tabindex="0" role="button" aria-label="随记，点击查看详情与全部随记" title="点击查看详情与全部随记" aria-haspopup="dialog" aria-expanded="false">我们的头脑比天空更辽阔。</p>
     </aside>
+  </div>
+
+  <div class="home-quote-modal" id="home-quote-modal" role="dialog" aria-modal="true" aria-labelledby="home-quote-modal-title" hidden>
+    <div class="home-quote-modal__backdrop" data-quote-close></div>
+    <div class="home-quote-modal__dialog" role="document">
+      <header class="home-quote-modal__header">
+        <span class="home-quote-modal__eyebrow" id="home-quote-modal-title">随记</span>
+        <button class="home-quote-modal__close" type="button" aria-label="关闭" title="关闭 (Esc)" data-quote-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="home-quote-modal__body">
+        <div class="home-quote-modal__featured">
+          <span class="home-quote-modal__mark" aria-hidden="true">“</span>
+          <blockquote class="home-quote-modal__text"></blockquote>
+          <p class="home-quote-modal__source"></p>
+        </div>
+        <div class="home-quote-modal__actions">
+          <button class="home-quote-modal__btn home-quote-modal__btn--primary" type="button" data-quote-toggle-all aria-expanded="false">查看全部随记</button>
+          <button class="home-quote-modal__btn" type="button" data-quote-next>下一条</button>
+        </div>
+        <div class="home-quote-modal__all" hidden>
+          <div class="home-quote-modal__list" role="list"></div>
+        </div>
+      </div>
+    </div>
   </div>
 {% endblock %}
 

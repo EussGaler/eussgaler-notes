@@ -96,3 +96,62 @@ for (const animated of [false,true]) {
 const blocked={getItem(){throw Error("blocked")},setItem(){throw Error("blocked")}};
 assert(phrases.includes(boot(blocked,true).text.textContent));
 console.log("PASS: animated/reduced-motion, 10 complete rounds each, rapid clicks, auto/manual mixing, reload continuity, repeated BFCache, invalid/blocked storage");
+
+// Verify quote modal pauses timer while open and resumes on close.
+(() => {
+  let clock = 0, seq = 0;
+  const pending = new Map();
+  const text = element(), next = element(), doc = element(), win = element();
+  const modal = element(), eyebrow = element(), modalText = element(), modalSource = element();
+  const toggleAll = element(), nextInModal = element(), allWrap = element(), listEl = element(), closeBtn = element();
+  modal.hidden = true;
+  allWrap.hidden = true;
+  listEl.children = [];
+  listEl.replaceChildren = () => { listEl.children = []; };
+  listEl.append = (...items) => { listEl.children.push(...items); };
+  modal.querySelector = (s) => ({
+    ".home-quote-modal__eyebrow": eyebrow,
+    ".home-quote-modal__text": modalText,
+    ".home-quote-modal__source": modalSource,
+    "[data-quote-toggle-all]": toggleAll,
+    "[data-quote-next]": nextInModal,
+    ".home-quote-modal__all": allWrap,
+    ".home-quote-modal__list": listEl,
+  })[s] || null;
+  modal.querySelectorAll = (s) => (s === "[data-quote-close]" ? [closeBtn] : []);
+  Object.assign(doc, {
+    hidden: false, readyState: "complete", body: element(), documentElement: element(),
+    createElement() {
+      const n = element();
+      n.children = [];
+      n.append = (...items) => { n.children.push(...items); };
+      return n;
+    },
+    querySelector(s) {
+      return { ".home-shell": element(), ".home-rotating-text": text, ".home-phrase-next": next, "#home-quote-modal": modal }[s] || null;
+    }
+  });
+  Object.assign(win, {
+    innerWidth: 1100, innerHeight: 800,
+    matchMedia() { return { matches: true, addEventListener() {} }; },
+    requestAnimationFrame() { return 1; }, cancelAnimationFrame() {},
+    setTimeout(f, ms) { pending.set(++seq, { f, ms }); return seq; },
+    clearTimeout(i) { pending.delete(i); }
+  });
+  vm.runInNewContext(source, { document: doc, window: win, performance: { now: () => clock }, Math, Array, Set, JSON, Number, String, Boolean, Intl });
+  assert.equal(pending.size, 1);
+  text.listeners.click();
+  assert.equal(modal.hidden, false);
+  assert.equal(modalText.textContent, text.textContent);
+  assert.equal(pending.size, 0, "timer must stop while quote modal is open");
+  text.listeners.pointerleave();
+  doc.listeners.visibilitychange();
+  assert.equal(pending.size, 0, "timer must stay stopped while quote modal is open");
+  toggleAll.listeners.click();
+  assert.equal(allWrap.hidden, false);
+  assert.equal(listEl.children.length, phrases.length, "all quotes should render in modal list");
+  doc.listeners.keydown({ key: "Escape" });
+  assert.equal(modal.hidden, true);
+  assert.equal(pending.size, 1, "timer must resume after closing quote modal");
+  console.log("PASS: quote modal open/close, pause/resume timer, and expand-all (" + phrases.length + " quotes)");
+})();
