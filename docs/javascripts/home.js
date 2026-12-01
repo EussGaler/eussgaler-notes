@@ -1,5 +1,5 @@
 (() => {
-  // 首页随记列表：每条直接写在同一行，未填写 source 时弹窗显示“出处待补充”
+  // 首页随记列表：每条直接写在同一行，未填写 source 时弹窗不显示出处行
   const phraseEntries = [
     { text: "我们的头脑比天空更辽阔。", source: "艾米莉·狄金森（《美好的每一天 ～不连续的存在～》引用）" },
     { text: "在大海中生存的鱼，不知晓陆上的世界。如若它们拥有智慧，也终将因此灭亡。拥有智慧之人才是最为愚蠢者。", source: "《命运石之门》" },
@@ -354,10 +354,12 @@
       if (modalSource) {
         if (src) {
           modalSource.textContent = "—— " + src;
+          modalSource.hidden = false;
           modalSource.classList.remove("is-unknown");
         } else {
-          modalSource.textContent = "—— 出处待补充";
-          modalSource.classList.add("is-unknown");
+          modalSource.textContent = "";
+          modalSource.hidden = true;
+          modalSource.classList.remove("is-unknown");
         }
       }
       if (modalToggleAll) {
