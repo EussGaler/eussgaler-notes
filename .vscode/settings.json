@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "site": true,
+    ".cache": true,
+    ".venv": true
+  },
+  "search.exclude": {
+    "site": true,
+    ".cache": true,
+    ".venv": true
+  }
+}
