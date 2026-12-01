@@ -13,7 +13,8 @@ Object.assign(win, {innerWidth:1100,innerHeight:800,matchMedia(){return {matches
   requestAnimationFrame(){return 1},cancelAnimationFrame(){},
   setTimeout(f,ms){timers.set(++id,{f,ms});return id}, clearTimeout(i){timers.delete(i)}});
 vm.runInNewContext(source, {document:doc,window:win,performance:{now:()=>now},Math,Array});
-const phrases=JSON.parse(source.match(/const phrases = (\[[\s\S]*?\]);/)[1].replace(/,\s*]/,"]"));
+const phraseEntries = vm.runInNewContext("(" + source.match(/const phraseEntries = (\[[\s\S]*?\]);/)[1] + ")");
+const phrases = phraseEntries.map((item) => (typeof item === "string" ? item : item.text));
 assert.equal(timers.size,1);
 for(let round=0;round<5;round++){
   const seen=new Set();
